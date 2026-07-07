@@ -25,6 +25,6 @@ test(`validation addto cart - ${username}`,async({page,loginPage,productPage,car
   expect(await thankyoupage.getHeading()).toBe("Thank you for your order!");
   thankyoupage.backButton();
   await expect(page).toHaveURL("/inventory.html");
-  await page.waitForTimeout(5000);
+  await page.waitForTimeout(3000);
 })
 }
