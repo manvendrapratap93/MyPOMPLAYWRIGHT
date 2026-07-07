@@ -1,0 +1,19 @@
+class ProductPage{
+
+    constructor(page){
+        this.page=page;
+        this.addtoCartButton=page.locator(".inventory_item").filter({hasText:"Sauce Labs Bolt T-Shirt"}).getByRole("button",{name:"Add to cart"});
+        this.cartButton=page.locator("#shopping_cart_container");
+    }
+
+    async addtocart(){
+        await this.addtoCartButton.click();
+    }
+
+    async cartbutton(){
+        await this.cartButton.click();
+    }
+
+
+}
+module.exports={ProductPage};
