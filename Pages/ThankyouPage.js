@@ -1,3 +1,4 @@
+const{HeaderComponents}=require('../components/HeaderComponents');
 class ThankyouPage{
 
     constructor(page){

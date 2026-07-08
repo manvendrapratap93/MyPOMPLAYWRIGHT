@@ -11,6 +11,7 @@ test(`validation addto cart - ${username}`,async({page,loginPage,productPage,car
   await productPage.addtocart();
   expect(await productPage.cartButton).toHaveText("1");
   await productPage.cartbutton();
+  await productPage.header.openandcloseburger();
   await expect(page).toHaveURL("/cart.html");
   const productName=await cartpage.getProductName();
   expect(productName).toBe("Sauce Labs Bolt T-Shirt");

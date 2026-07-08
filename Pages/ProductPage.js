@@ -1,7 +1,9 @@
+const {HeaderComponents}=require('../components/HeaderComponents')
 class ProductPage{
 
     constructor(page){
         this.page=page;
+        this.header=new HeaderComponents(page);
         this.addtoCartButton=page.locator(".inventory_item").filter({hasText:"Sauce Labs Bolt T-Shirt"}).getByRole("button",{name:"Add to cart"});
         this.cartButton=page.locator("#shopping_cart_container");
     }
