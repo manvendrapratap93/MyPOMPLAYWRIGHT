@@ -1,5 +1,5 @@
 const{HeaderComponents}=require('../components/HeaderComponents');
-  const{BasePage}=require('../Pages/basePage');
+const{BasePage}=require('../Pages/BasePage');
 class CheckoutPage extends BasePage{
 
     constructor(page){
