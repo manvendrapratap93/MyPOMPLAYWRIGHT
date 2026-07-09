@@ -1,15 +1,17 @@
 const{HeaderComponents}=require('../components/HeaderComponents');
-class ThankyouPage{
+const{BasePage}=  require('../Pages/BasePage');
+class ThankyouPage extends BasePage{
 
     constructor(page){
+        super(page);
         this.page=page;
-        this.heading=page.locator(".complete-header");
         this.backHomeButton=page.getByRole('button',{ name:'Back Home'});
+        this.thankuheading=page.locator(".complete-header");
 
     }
 
     async getHeading(){
-        return await this.heading.textContent();
+        return await this.thankuheading.textContent();
     }
 
     async backButton(){

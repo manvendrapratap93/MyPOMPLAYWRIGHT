@@ -1,9 +1,10 @@
 const{HeaderComponents}=require('../components/HeaderComponents');
-class CartPage{
+const{BasePage}=require('../Pages/BasePage');
+class CartPage extends BasePage{
 
     constructor(page){
+         super(page);
          this.page=page;
-         this.header=new HeaderComponents(page);
          this.productName=page.locator(".inventory_item_name");
          this.checkoutButton=page.getByRole('button',{name:'checkout'});
     }

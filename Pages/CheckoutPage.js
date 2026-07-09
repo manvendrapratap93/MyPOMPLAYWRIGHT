@@ -1,9 +1,10 @@
 const{HeaderComponents}=require('../components/HeaderComponents');
-class CheckoutPage{
+  const{BasePage}=require('../Pages/basePage');
+class CheckoutPage extends BasePage{
 
     constructor(page){
+        super(page);
         this.page=page;
-        this.header=new HeaderComponents(page);
         this.firstName=page.getByPlaceholder("First Name");
         this.lastName=page.getByPlaceholder("Last Name");
         this.postalCode=page.getByPlaceholder("Zip/Postal Code");
