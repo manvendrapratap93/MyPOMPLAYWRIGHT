@@ -1,7 +1,7 @@
 const{expect}=require('@playwright/test');
 const{test}=require('../Fixture/PageObjectFixture');
 const {testData} = require('../Data/Test-data');
-
+const{BasePage}=require('../Pages/BasePage');
 
 for (const username of testData.usernames){
 test(`validation addto cart - ${username}`,async({page,loginPage,productPage,cartpage,checkoutpage,swaglabpage,thankyoupage})=>{
@@ -11,6 +11,7 @@ test(`validation addto cart - ${username}`,async({page,loginPage,productPage,car
   await productPage.addtocart();
   expect(await productPage.cartButton).toHaveText("1");
   await productPage.cartbutton();
+  await productPage.waitForPageLoad();
   await productPage.header.openandcloseburger();
 
   await expect(page).toHaveURL("/cart.html");
